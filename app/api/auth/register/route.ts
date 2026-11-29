@@ -1,4 +1,3 @@
-// app/api/auth/register/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
@@ -14,41 +13,40 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { name, email, password } = schema.parse(body);
+    const { name, email, password } = schema.parse(await req.json());
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       return NextResponse.json({ error: 'Email already registered' }, { status: 409 });
     }
 
+    const emailConfigured = !!process.env.EMAIL_PASSWORD;
     const hashedPassword = await bcrypt.hash(password, 12);
-    const verificationToken = generateVerificationId();
-    const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24h
 
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: {
         name,
         email,
         password: hashedPassword,
+        emailVerified: emailConfigured ? null : new Date(),
       },
     });
 
-    await prisma.verificationToken.create({
-      data: {
-        identifier: email,
-        token: verificationToken,
-        expires,
-      },
-    });
+    if (emailConfigured) {
+      try {
+        const token = generateVerificationId();
+        await prisma.verificationToken.create({
+          data: { identifier: email, token, expires: new Date(Date.now() + 86400000) },
+        });
+        await sendVerificationEmail(email, name, token);
+      } catch (e) {
+        console.error('Verification email failed:', e);
+      }
+    }
 
-    await sendVerificationEmail(email, name, verificationToken);
-
-    return NextResponse.json({
-      success: true,
-      message: 'Account created. Please check your email to verify.',
-    });
+    return NextResponse.json({ success: true });
   } catch (error) {
+    console.error('Register error:', error);
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
     }
