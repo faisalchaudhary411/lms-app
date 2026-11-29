@@ -1,4 +1,5 @@
 'use client';
+import { CourseCard } from '@/components/course/CourseGrid';
 
 import Link from 'next/link';
 import Image from 'next/image';
