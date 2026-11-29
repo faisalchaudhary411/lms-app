@@ -160,7 +160,7 @@ export function Navbar() {
                   {/* Cart */}
                   <Link
                     href="/cart"
-                    className="relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                    className="hidden sm:flex relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                   >
                     <ShoppingCart className="w-4 h-4" />
                     <Badge
@@ -238,12 +238,8 @@ export function Navbar() {
                         </DropdownMenuItem>
                       </DropdownMenuGroup>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
-                        <Link href="/instructor">
-                          <Star className="mr-2 h-4 w-4" />
-                          Instructor Hub
-                        </Link>
-                      </DropdownMenuItem>
+                      {["INSTRUCTOR", "ADMIN"].includes((session.user as any)?.role) && (<DropdownMenuItem asChild><Link href="/instructor"><Star className="mr-2 h-4 w-4" />Instructor Hub</Link></DropdownMenuItem>)}
+                      {(session.user as any)?.role === "ADMIN" && (<DropdownMenuItem asChild><Link href="/admin"><Shield className="mr-2 h-4 w-4" />Admin Panel</Link></DropdownMenuItem>)}
                       <DropdownMenuItem asChild>
                         <Link href="/dashboard/settings">
                           <Settings className="mr-2 h-4 w-4" />

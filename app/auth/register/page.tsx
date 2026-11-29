@@ -99,8 +99,7 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-2xl font-display font-bold mb-3">Almost there!</h1>
           <p className="text-muted-foreground mb-6">
-            We sent a verification link to your email. Please check your inbox and click
-            the link to activate your account.
+            Your account is ready. You can log in now.
           </p>
           <Button asChild className="w-full">
             <Link href="/auth/login">Back to Login</Link>
@@ -216,6 +215,18 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {/* Name */}
+            <div className="grid grid-cols-2 gap-2 p-1 bg-secondary rounded-xl">
+              {(['STUDENT', 'INSTRUCTOR'] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRole(r)}
+                  className={role === r ? 'py-2 text-sm font-medium rounded-lg bg-primary text-primary-foreground' : 'py-2 text-sm font-medium rounded-lg text-muted-foreground'}
+                >
+                  {r === 'STUDENT' ? 'I want to learn' : 'I want to teach'}
+                </button>
+              ))}
+            </div>
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
               <div className="relative">
