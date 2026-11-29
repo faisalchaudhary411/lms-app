@@ -43,6 +43,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [oauthLoading, setOauthLoading] = useState<string | null>(null);
   const [registered, setRegistered] = useState(false);
+  const [role, setRole] = useState<'STUDENT' | 'INSTRUCTOR'>('STUDENT');
 
   const {
     register,
@@ -62,7 +63,7 @@ export default function RegisterPage() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: data.name, email: data.email, password: data.password }),
+        body: JSON.stringify({ name: data.name, email: data.email, password: data.password, role }),
       });
       const result = await res.json();
 

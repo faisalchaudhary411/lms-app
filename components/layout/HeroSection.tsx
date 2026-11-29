@@ -101,7 +101,7 @@ export function HeroSection() {
           {/* Search */}
           <form onSubmit={handleSearch} className="relative max-w-2xl mx-auto mb-6">
             <div className="flex gap-3 p-2 bg-card border border-border rounded-2xl shadow-xl shadow-black/5">
-              <div className="flex-1 flex items-center gap-3 px-3">
+              <div className="flex-1 min-w-0 flex items-center gap-3 px-3">
                 <Search className="w-5 h-5 text-muted-foreground shrink-0" />
                 <input
                   type="text"
@@ -112,7 +112,7 @@ export function HeroSection() {
                 />
               </div>
               <Button type="submit" size="lg" className="rounded-xl shrink-0">
-                Search Courses
+                Search
               </Button>
             </div>
           </form>

@@ -181,10 +181,10 @@ export default function CreateCoursePage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Header */}
       <div className="border-b bg-card sticky top-0 z-40">
-        <div className="container mx-auto px-4 max-w-6xl h-16 flex items-center justify-between">
+        <div className="container mx-auto px-4 max-w-6xl min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="sm" asChild>
               <Link href="/instructor">
@@ -193,7 +193,7 @@ export default function CreateCoursePage() {
               </Link>
             </Button>
             <Separator orientation="vertical" className="h-5" />
-            <h1 className="font-display font-bold">Create New Course</h1>
+            <h1 className="font-display font-bold hidden sm:block">Create New Course</h1>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={saveDraft} disabled={saving}>

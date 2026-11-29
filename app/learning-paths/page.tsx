@@ -204,7 +204,7 @@ export default function LearningPathsPage() {
             <p className="text-muted-foreground mb-8">
               Take our 2-minute skill assessment and we&apos;ll recommend the perfect learning path for your goals.
             </p>
-            <div className="flex gap-3 justify-center">
+            <div className="flex flex-wrap gap-3 justify-center">
               <Button size="lg" className="gap-2">
                 <Zap className="w-4 h-4" />Take Skill Assessment
               </Button>

@@ -91,7 +91,7 @@ export default function SecurityPage() {
 
         {/* Two-factor authentication */}
         <div className="bg-card border rounded-2xl p-6">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 bg-violet-500/10 rounded-lg flex items-center justify-center shrink-0">
                 <Smartphone className="w-4 h-4 text-violet-500" />

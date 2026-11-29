@@ -76,8 +76,8 @@ export function Navbar() {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
           scrolled
-            ? 'glass border-b shadow-sm py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-background/95 backdrop-blur border-b py-3'
+            : 'bg-background border-b py-3'
         )}
       >
         <div className="container mx-auto px-4 max-w-7xl">
@@ -284,7 +284,7 @@ export function Navbar() {
 
           {/* Mobile menu */}
           {mobileOpen && (
-            <div className="lg:hidden mt-4 pb-4 border-t pt-4 space-y-1">
+            <div className="lg:hidden mt-3 pb-4 border-t pt-3 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto">
               {NAV_LINKS.map((link) =>
                 link.children ? (
                   <div key={link.label}>

@@ -9,29 +9,28 @@ const schema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
   password: z.string().min(8),
+  role: z.enum(['STUDENT', 'INSTRUCTOR']).optional(),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, password } = schema.parse(await req.json());
-
+    const { name, email, password, role } = schema.parse(await req.json());
     const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
-      return NextResponse.json({ error: 'Email already registered' }, { status: 409 });
-    }
+    if (existing) return NextResponse.json({ error: 'Email already registered' }, { status: 409 });
 
     const emailConfigured = !!process.env.EMAIL_PASSWORD;
-    const hashedPassword = await bcrypt.hash(password, 12);
-
-    await prisma.user.create({
+    const user = await prisma.user.create({
       data: {
         name,
         email,
-        password: hashedPassword,
+        password: await bcrypt.hash(password, 12),
+        role: role === 'INSTRUCTOR' ? 'INSTRUCTOR' : 'STUDENT',
         emailVerified: emailConfigured ? null : new Date(),
       },
     });
-
+    if (role === 'INSTRUCTOR') {
+      await prisma.instructorProfile.create({ data: { userId: user.id } });
+    }
     if (emailConfigured) {
       try {
         const token = generateVerificationId();
@@ -43,13 +42,10 @@ export async function POST(req: NextRequest) {
         console.error('Verification email failed:', e);
       }
     }
-
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Register error:', error);
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
-    }
+    if (error instanceof z.ZodError) return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

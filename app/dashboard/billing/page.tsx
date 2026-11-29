@@ -30,7 +30,7 @@ export default function BillingPage() {
 
         {/* Current plan */}
         <div className="bg-gradient-to-br from-primary/10 via-emerald-500/5 to-background border border-primary/20 rounded-2xl p-6">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center">
                 <Zap className="w-6 h-6 text-primary" />
