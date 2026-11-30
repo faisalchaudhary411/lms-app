@@ -31,7 +31,7 @@ const SIDEBAR_ITEMS = [
     { label: 'Wishlist', href: '/dashboard/wishlist', icon: Heart },
   ]},
   { group: 'Account', items: [
-    { label: 'Notifications', href: '/dashboard/notifications', icon: Bell, badge: '3' },
+    { label: 'Notifications', href: '/dashboard/notifications', icon: Bell },
     { label: 'Billing', href: '/dashboard/billing', icon: CreditCard },
     { label: 'Security', href: '/dashboard/security', icon: Shield },
     { label: 'Settings', href: '/dashboard/settings', icon: Settings },
