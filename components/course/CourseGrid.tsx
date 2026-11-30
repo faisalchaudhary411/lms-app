@@ -24,7 +24,7 @@ export function CourseCard({ course }: { course: any }) {
         )}
         {discountPct > 0 && <Badge className="absolute top-2 left-2 bg-red-500 text-white border-0 text-[10px]">{discountPct}% OFF</Badge>}
         {course.isFree && <Badge className="absolute top-2 left-2 bg-primary text-primary-foreground border-0 text-[10px]">FREE</Badge>}
-        <button onClick={(e) => { e.preventDefault(); setWishlisted(!wishlisted); }} className="absolute top-2 right-2 w-7 h-7 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+        <button onClick={(e) => { e.preventDefault(); fetch("/api/wishlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ courseId: course.id }) }).then((r) => { if (r.status === 401) window.location.href = "/auth/login"; else setWishlisted(!wishlisted); }); }} className="absolute top-2 right-2 w-7 h-7 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center transition-opacity">
           <Heart className={cn('w-3.5 h-3.5', wishlisted ? 'fill-red-500 text-red-500' : 'text-muted-foreground')} />
         </button>
       </div>

@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { AdminLayout } from '@/components/instructor/InstructorComponents';
 import { UserActions, CourseActions } from '@/components/admin/AdminActions';
+import { PathForm } from '@/components/pages/Clients';
 
 export const metadata = { title: 'Admin Panel' };
 export const dynamic = 'force-dynamic';
@@ -43,6 +44,10 @@ export default async function AdminPage() {
             ))}
             {!courseList.length && <p className="text-sm text-muted-foreground">No courses yet.</p>}
           </div>
+        </section>
+        <section>
+          <h2 className="font-semibold mb-3">Learning paths</h2>
+          <PathForm courses={courseList.map((c: any) => ({ id: c.id, title: c.title }))} />
         </section>
         <section>
           <h2 className="font-semibold mb-3">Users</h2>

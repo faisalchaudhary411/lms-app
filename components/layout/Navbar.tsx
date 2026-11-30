@@ -25,11 +25,18 @@ const NAV_LINKS = [
     label: 'Learn',
     children: [
       { label: 'Browse Courses', href: '/courses', icon: BookOpen },
+      { label: 'Learning Paths', href: '/learning-paths', icon: GraduationCap },
+      { label: 'Live Classes', href: '/live', icon: Star },
+      { label: 'Top Instructors', href: '/instructors', icon: User },
     ],
   },
   {
     label: 'Categories',
     href: '/categories',
+  },
+  {
+    label: 'Business',
+    href: '/enterprise',
   },
   {
     label: 'Pricing',
