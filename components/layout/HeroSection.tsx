@@ -94,8 +94,7 @@ export function HeroSection() {
           </h1>
 
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-            Join over 4 million learners. Access 15,000+ expert-led courses, earn
-            industry-recognized certificates, and accelerate your career.
+            Learn from expert-led courses, track your progress, and earn certificates as you complete them.
           </p>
 
           {/* Search */}
@@ -128,24 +127,6 @@ export function HeroSection() {
               >
                 {term}
               </Link>
-            ))}
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto">
-            {[
-              { icon: BookOpen, value: '15,000+', label: 'Expert Courses' },
-              { icon: Users, value: '4M+', label: 'Active Learners' },
-              { icon: Star, value: '4.8/5', label: 'Avg Rating' },
-              { icon: Award, value: '500K+', label: 'Certificates Issued' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="flex items-center justify-center mb-2">
-                  <stat.icon className="w-5 h-5 text-primary" />
-                </div>
-                <div className="text-2xl font-bold font-display">{stat.value}</div>
-                <div className="text-xs text-muted-foreground">{stat.label}</div>
-              </div>
             ))}
           </div>
         </div>

@@ -262,7 +262,7 @@ export default function SettingsPage() {
                         )}
                       >
                         <span className={cn(
-                          'absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform',
+                          'absolute top-0.5 left-0 w-4 h-4 bg-white rounded-full shadow transition-transform',
                           pref.default ? 'translate-x-5' : 'translate-x-0.5'
                         )} />
                       </button>

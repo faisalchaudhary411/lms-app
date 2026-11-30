@@ -578,7 +578,7 @@ export default function CreateCoursePage() {
                   )}
                 >
                   <span className={cn(
-                    'absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform',
+                    'absolute top-0.5 left-0 w-5 h-5 bg-white rounded-full shadow transition-transform',
                     isFree ? 'translate-x-6' : 'translate-x-0.5'
                   )} />
                 </button>

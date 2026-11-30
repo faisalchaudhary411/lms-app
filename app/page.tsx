@@ -2,14 +2,9 @@ import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/components/layout/HeroSection';
 import { PricingSection } from '@/components/layout/PricingSection';
 import { Footer } from '@/components/layout/Footer';
-import {
-  StatsSection,
-  FeaturedCategories,
-  FeaturedCourses,
-  LearningPaths,
-  InstructorsSection,
-  TestimonialsSection,
-} from '@/components/dashboard/DashboardComponents';
+import { RealStats, RealCategories, RealCourses } from '@/components/home/RealSections';
+
+export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   return (
@@ -17,12 +12,9 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
-        <StatsSection />
-        <FeaturedCategories />
-        <FeaturedCourses />
-        <LearningPaths />
-        <InstructorsSection />
-        <TestimonialsSection />
+        <RealStats />
+        <RealCategories />
+        <RealCourses />
         <PricingSection />
       </main>
       <Footer />
