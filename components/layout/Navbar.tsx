@@ -157,19 +157,6 @@ export function Navbar() {
 
               {session ? (
                 <>
-                  {/* Cart */}
-                  <Link
-                    href="/cart"
-                    className="hidden sm:flex relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                  >
-                    <ShoppingCart className="w-4 h-4" />
-                    <Badge
-                      className="absolute -top-1 -right-1 w-4 h-4 p-0 flex items-center justify-center text-[10px]"
-                      variant="destructive"
-                    >
-                      2
-                    </Badge>
-                  </Link>
 
                   {/* Notifications */}
                   <button
@@ -177,14 +164,8 @@ export function Navbar() {
                     className="relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                   >
                     <Bell className="w-4 h-4" />
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full" />
+                    
                   </button>
-
-                  {/* Streak */}
-                  <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 bg-orange-500/10 border border-orange-500/20 rounded-lg text-orange-500 text-sm font-semibold">
-                    <Flame className="w-3.5 h-3.5 streak-flame fill-orange-500" />
-                    <span>7</span>
-                  </div>
 
                   {/* User menu */}
                   <DropdownMenu>

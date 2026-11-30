@@ -97,7 +97,7 @@ export function NotificationsPanel({ open, onClose }: Props) {
     { id: '5', type: 'LIVE_CLASS_STARTING', title: 'Live class starting soon', message: '"Advanced TypeScript Patterns" starts in 15 minutes!', link: '/live', isRead: true, createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString() },
   ];
 
-  const displayNotifications = notifications.length > 0 ? notifications : MOCK;
+  const displayNotifications = notifications;
   const displayUnread = notifications.length > 0 ? unreadCount : 2;
 
   if (!open) return null;
