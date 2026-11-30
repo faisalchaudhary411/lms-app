@@ -22,18 +22,12 @@ const SIDEBAR_ITEMS = [
     { label: 'Live Classes', href: '/live', icon: Calendar },
   ]},
   { group: 'Progress', items: [
-    { label: 'Achievements', href: '/dashboard/achievements', icon: Trophy },
     { label: 'Certificates', href: '/dashboard/certificates', icon: GraduationCap },
-    { label: 'Analytics', href: '/dashboard/analytics', icon: BarChart2 },
   ]},
   { group: 'Community', items: [
-    { label: 'Discussions', href: '/dashboard/discussions', icon: MessageSquare },
-    { label: 'Wishlist', href: '/dashboard/wishlist', icon: Heart },
   ]},
   { group: 'Account', items: [
     { label: 'Notifications', href: '/dashboard/notifications', icon: Bell },
-    { label: 'Billing', href: '/dashboard/billing', icon: CreditCard },
-    { label: 'Security', href: '/dashboard/security', icon: Shield },
     { label: 'Settings', href: '/dashboard/settings', icon: Settings },
   ]},
 ];

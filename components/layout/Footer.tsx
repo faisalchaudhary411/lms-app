@@ -6,7 +6,7 @@ import { GraduationCap } from 'lucide-react';
 
 export function Footer() {
   const LINKS: Record<string, [string, string][]> = {
-    Learn: [['Browse Courses', '/courses'], ['Categories', '/categories'], ['Learning Paths', '/learning-paths'], ['Pricing', '/pricing']],
+    Learn: [['Browse Courses', '/courses'], ['Categories', '/categories'], ['Pricing', '/pricing']],
     Teach: [['Become an Instructor', '/auth/register'], ['Instructor Hub', '/instructor']],
     Company: [['About Us', '/about'], ['Contact Us', '/contact']],
     Support: [['Help Center', '/help'], ['Privacy Policy', '/privacy'], ['Terms of Service', '/terms']],

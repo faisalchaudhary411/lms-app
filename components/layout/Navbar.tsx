@@ -25,18 +25,11 @@ const NAV_LINKS = [
     label: 'Learn',
     children: [
       { label: 'Browse Courses', href: '/courses', icon: BookOpen },
-      { label: 'Learning Paths', href: '/learning-paths', icon: GraduationCap },
-      { label: 'Live Classes', href: '/live', icon: Star },
-      { label: 'Top Instructors', href: '/instructors', icon: User },
     ],
   },
   {
     label: 'Categories',
     href: '/categories',
-  },
-  {
-    label: 'Business',
-    href: '/enterprise',
   },
   {
     label: 'Pricing',
@@ -203,12 +196,6 @@ export function Navbar() {
                           <Link href="/dashboard/my-courses">
                             <BookOpen className="mr-2 h-4 w-4" />
                             My Courses
-                          </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <Link href="/dashboard/achievements">
-                            <Trophy className="mr-2 h-4 w-4" />
-                            Achievements
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
